@@ -291,6 +291,20 @@
             .time-card p { font-size: 0.6rem; }
             nav { padding: 20px; }
             .nav-links { display: none; } /* Hide links on mobile for simplicity */
+            
+            /* Adjust floating text size on mobile */
+            .bg-text { font-size: 1rem !important; }
+        }
+
+        @media (max-width: 480px) {
+            .title-year { font-size: 4rem; }
+            .countdown-container { gap: 10px; }
+            .time-card { width: 75px; height: 90px; border-radius: 12px; }
+            .time-card span { font-size: 1.8rem; margin-bottom: 5px; }
+            .time-card p { font-size: 0.5rem; letter-spacing: 0; }
+            .subtitle { font-size: 0.8rem; }
+            .newsletter { width: 90%; }
+            .input-group button { padding: 10px 15px; font-size: 0.7rem; }
         }
     </style>
 </head>
