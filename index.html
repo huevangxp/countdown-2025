@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="la">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown 2026</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #020204;
+            --card-bg: #0a0a0c;
+            --text-color: #ffffff;
+            --accent-gradient: linear-gradient(90deg, #4facfe 0%, #00f2fe 50%, #ff00f2 100%);
+            --glow-color: rgba(79, 172, 254, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Lao', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Particles/Stars */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Floating Background Text */
+        .bg-text {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.6); /* Fallback */
+            font-weight: 600;
+            pointer-events: none; /* Don't block clicks */
+            z-index: 0; /* Behind main content (10) but above canvas (-1) */
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            animation: float 6s ease-in-out infinite alternate;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .btn-share {
+            padding: 8px 20px;
+            border: 1px solid #333;
+            border-radius: 20px;
+            background: transparent;
+            color: #fff;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-share:hover {
+            border-color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            z-index: 10;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: #888;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .title-year {
+            font-size: 12rem;
+            font-weight: 900;
+            line-height: 1;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 60px;
+            filter: drop-shadow(0 0 40px rgba(79, 172, 254, 0.4));
+            letter-spacing: -5px;
+        }
+
+        /* Countdown Cards */
+        .countdown-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .time-card {
+            background-color: var(--card-bg);
+            width: 160px;
+            height: 180px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #1a1a1a;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .time-card:hover {
+            transform: translateY(-5px);
+            border-color: #333;
+        }
+
+        .time-card span {
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .time-card p {
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #222;
+            border-radius: 50px;
+            padding: 5px 5px 5px 25px;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(79, 172, 254, 0.1);
+        }
+
+        .input-group input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            flex: 1;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .input-group button {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .input-group button:hover {
+            transform: scale(1.05);
+        }
+
+        .newsletter-text {
+            color: #444;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            color: #444;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            color: #f7f7f7;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title-year { font-size: 6rem; margin-bottom: 40px; }
+            .countdown-container { gap: 15px; }
+            .time-card { width: 100px; height: 120px; border-radius: 16px; }
+            .time-card span { font-size: 2.5rem; }
+            .time-card p { font-size: 0.6rem; }
+            nav { padding: 20px; }
+            .nav-links { display: none; } /* Hide links on mobile for simplicity */
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-hourglass-half"></i> COUNTDOWN
+        </div>
+        <div class="nav-links">
+            <button class="btn-share"><i class="fas fa-share-alt"></i> SHARE</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="subtitle">ນັບຖອຍຫຼັງສູ່ປີ</div>
+        <div class="title-year">2026</div>
+
+        <div class="countdown-container">
+            <div class="time-card">
+                <span id="days">00</span>
+                <p>ວັນ</p>
+            </div>
+            <div class="time-card">
+                <span id="hours">00</span>
+                <p>ຊົ່ວໂມງ</p>
+            </div>
+            <div class="time-card">
+                <span id="minutes">00</span>
+                <p>ນາທີ</p>
+            </div>
+            <div class="time-card">
+                <span id="seconds">00</span>
+                <p>ວິນາທີ</p>
+            </div>
+        </div>
+
+        <div class="newsletter">
+            <div class="input-group">
+                <input type="text" id="waitlistInput" placeholder="Type something to save...">
+                <button id="saveBtn">SAVE</button>
+            </div>
+            <div class="newsletter-text" id="statusMsg">BE THE FIRST TO KNOW</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fas fa-globe"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fas fa-rss"></i></a>
+        </div>
+        <div class="copyright">© 2025 HUEVANG XIONGPOR.</div>
+    </footer>
+
+    <script>
+        // --- Countdown Logic ---
+        const countDate = new Date('Jan 1, 2026 00:00:00').getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const gap = countDate - now;
+
+            const second = 1000;
+            const minute = second * 60;
+            const hour = minute * 60;
+            const day = hour * 24;
+
+            const d = Math.floor(gap / day);
+            const h = Math.floor((gap % day) / hour);
+            const m = Math.floor((gap % hour) / minute);
+            const s = Math.floor((gap % minute) / second);
+
+            document.getElementById('days').innerText = d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+        }, 1000);
+
+        // --- Background Animation (Subtle Stars) ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, stars = [];
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const numStars = 200;
+            for (let i = 0; i < numStars; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.5,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.5
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#fff';
+            
+            stars.forEach(star => {
+                ctx.globalAlpha = star.alpha;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Twinkle effect
+                star.alpha += (Math.random() - 0.5) * 0.1;
+                if (star.alpha < 0) star.alpha = 0;
+                if (star.alpha > 1) star.alpha = 1;
+                
+                // Move slightly
+                star.y -= star.speed;
+                if (star.y < 0) star.y = height;
+            });
+            
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+
+        // --- Save to Background (Floating Text) ---
+        const saveBtn = document.getElementById('saveBtn');
+        const waitlistInput = document.getElementById('waitlistInput');
+        const statusMsg = document.getElementById('statusMsg');
+
+        // Function to create the visual text element
+        function createFloatingText(text) {
+            const el = document.createElement('div');
+            el.classList.add('bg-text');
+            el.innerText = text;
+            
+            // Random Position (0-90% of screen width/height to keep it visible)
+            const x = Math.random() * 90; 
+            const y = Math.random() * 90; 
+            
+            el.style.left = `${x}vw`;
+            el.style.top = `${y}vh`;
+            
+            // Random Font Size variation
+            const size = Math.random() * 1.5 + 0.8; // 0.8rem to 2.3rem
+            el.style.fontSize = `${size}rem`;
+
+            // Random Color (Avoiding black)
+            // Hue: 0-360, Saturation: 70-100%, Lightness: 50-90%
+            const h = Math.floor(Math.random() * 360);
+            const s = Math.floor(Math.random() * 30) + 70; 
+            const l = Math.floor(Math.random() * 40) + 50; 
+            
+            el.style.color = `hsl(${h}, ${s}%, ${l}%)`;
+            el.style.textShadow = `0 0 15px hsl(${h}, ${s}%, ${l}%)`;
+
+            // Random Animation Delay so they don't all float in sync
+            el.style.animationDelay = `${Math.random() * 5}s`;
+
+            document.body.appendChild(el);
+        }
+
+        // Load saved texts on startup
+        const savedItems = JSON.parse(localStorage.getItem('waitlistData')) || [];
+        savedItems.forEach(item => {
+            createFloatingText(item.text);
+        });
+
+        saveBtn.addEventListener('click', () => {
+            const text = waitlistInput.value;
+            if (text.trim() !== "") {
+                // Save to LocalStorage
+                let currentItems = JSON.parse(localStorage.getItem('waitlistData')) || [];
+                currentItems.push({
+                    text: text,
+                    date: new Date().toLocaleString()
+                });
+                localStorage.setItem('waitlistData', JSON.stringify(currentItems));
+
+                // Create Visual Element
+                createFloatingText(text);
+
+                // Visual Feedback
+                statusMsg.innerText = "ADDED TO UNIVERSE!";
+                statusMsg.style.color = "#4facfe";
+                waitlistInput.value = "";
+                
+                setTimeout(() => {
+                    statusMsg.innerText = "BE THE FIRST TO KNOW";
+                    statusMsg.style.color = "#444";
+                }, 3000);
+
+            } else {
+                statusMsg.innerText = "PLEASE TYPE SOMETHING";
+                statusMsg.style.color = "#ff0055";
+                setTimeout(() => {
+                    statusMsg.innerText = "BE THE FIRST TO KNOW";
+                    statusMsg.style.color = "#444";
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
